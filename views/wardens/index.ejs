@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Wardens</h2>
+    <a href="/wardens/new" class="btn btn-primary">Add New Warden</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Hostel</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% wardens.forEach(warden => { %>
+                <tr>
+                    <td><%= warden.name %></td>
+                    <td><%= warden.contact %></td>
+                    <td><%= warden.email %></td>
+                    <td><%= warden.hostel_name || 'Not Assigned' %></td>
+                    <td>
+                        <a href="/wardens/<%= warden.id %>" class="btn btn-sm btn-info btn-action">View</a>
+                        <a href="/wardens/<%= warden.id %>/edit" class="btn btn-sm btn-warning btn-action">Edit</a>
+                        <form action="/wardens/<%= warden.id %>?_method=DELETE" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger btn-action delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>

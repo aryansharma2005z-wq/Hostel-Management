@@ -1,0 +1,35 @@
+
+<div class="form-container">
+    <h2 class="mb-4">Edit Hostel</h2>
+
+    <form action="/hostels/<%= hostel.id %>?_method=PUT" method="POST" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label for="name" class="form-label">Hostel Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= hostel.name %>" required>
+            <div class="invalid-feedback">
+                Please provide a hostel name.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" class="form-control" id="location" name="location" value="<%= hostel.location %>" required>
+            <div class="invalid-feedback">
+                Please provide a location.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="capacity" class="form-label">Capacity</label>
+            <input type="number" class="form-control" id="capacity" name="capacity" value="<%= hostel.capacity %>" min="1" required>
+            <div class="invalid-feedback">
+                Please provide a valid capacity (minimum 1).
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="/hostels/<%= hostel.id %>" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Update Hostel</button>
+        </div>
+    </form>
+</div>

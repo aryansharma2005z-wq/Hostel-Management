@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Attendants</h2>
+    <a href="/attendants/new" class="btn btn-primary">Add New Attendant</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Employee ID</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Assigned Hostel</th>
+                <th>Shift</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% attendants.forEach(attendant => { %>
+                <tr>
+                    <td><%= attendant.name %></td>
+                    <td><%= attendant.employee_id %></td>
+                    <td><%= attendant.contact %></td>
+                    <td><%= attendant.email %></td>
+                    <td><%= attendant.hostel_name || 'Not Assigned' %></td>
+                    <td><%= attendant.shift %></td>
+                    <td>
+                        <a href="/attendants/<%= attendant.id %>" class="btn btn-sm btn-info btn-action">View</a>
+                        <a href="/attendants/<%= attendant.id %>/edit" class="btn btn-sm btn-warning btn-action">Edit</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>

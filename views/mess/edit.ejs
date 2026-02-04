@@ -1,0 +1,91 @@
+<div class="container">
+    <h2>Edit Mess Account</h2>
+
+    <form action="/mess/<%= messAccount.id %>?_method=PUT" method="POST" class="needs-validation" novalidate>
+        <!-- Bill No -->
+        <div class="mb-3">
+            <label for="bill_no" class="form-label">Bill Number</label>
+            <input type="text" class="form-control" id="bill_no" name="bill_no" value="<%= messAccount.bill_no %>" required>
+            <div class="invalid-feedback">
+                Please enter the bill number.
+            </div>
+        </div>
+
+        <!-- Bill Amount -->
+        <div class="mb-3">
+            <label for="bill_amount" class="form-label">Bill Amount</label>
+            <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" id="bill_amount" name="bill_amount" value="<%= messAccount.bill_amount %>" step="0.01" required>
+            </div>
+            <div class="invalid-feedback">
+                Please enter the bill amount.
+            </div>
+        </div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+            <label for="due_date" class="form-label">Due Date</label>
+            <input type="date" class="form-control" id="due_date" name="due_date" value="<%= messAccount.due_date ? messAccount.due_date.toISOString().split('T')[0] : '' %>" required>
+            <div class="invalid-feedback">
+                Please select a due date.
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select class="form-select" id="status" name="status" required>
+                <option value="">Choose status...</option>
+                <% ['pending', 'paid', 'overdue'].forEach(status => { %>
+                    <option value="<%= status %>" <%= messAccount.status === status ? 'selected' : '' %>>
+                        <%= status.charAt(0).toUpperCase() + status.slice(1) %>
+                    </option>
+                <% }); %>
+            </select>
+            <div class="invalid-feedback">
+                Please select a valid status.
+            </div>
+        </div>
+
+        <!-- Fine -->
+        <div class="mb-3">
+            <label for="fine" class="form-label">Fine</label>
+            <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" id="fine" name="fine" value="<%= messAccount.fine %>" step="0.01" required>
+            </div>
+            <div class="invalid-feedback">
+                Please enter the fine amount.
+            </div>
+        </div>
+
+        <!-- Bill Deposit Date -->
+        <div class="mb-3">
+            <label for="bill_deposit_date" class="form-label">Bill Deposit Date</label>
+            <input type="date" class="form-control" id="bill_deposit_date" name="bill_deposit_date" value="<%= messAccount.bill_deposit_date ? messAccount.bill_deposit_date.toISOString().split('T')[0] : '' %>">
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Update Mess Account</button>
+            <a href="/mess" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Form validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>

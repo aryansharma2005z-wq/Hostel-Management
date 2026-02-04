@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Rooms</h2>
+    <a href="/rooms/new" class="btn btn-primary">Add New Room</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Room Type</th>
+                <th>Hostel</th>
+                <th>Capacity</th>
+                <th>Occupancy</th>
+                <th>Furniture Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% rooms.forEach(room => { %>
+                <tr>
+                    <td><%= room.room_number %></td>
+                    <td><%= room.room_type %></td>
+                    <td><%= room.hostel_name %></td>
+                    <td><%= room.capacity %></td>
+                    <td><%= room.current_occupancy %>/<%= room.capacity %></td>
+                    <td>
+                        <span class="badge <%= room.furniture_complete ? 'bg-success' : 'bg-warning' %>">
+                            <%= room.furniture_complete ? 'Complete' : 'Incomplete' %>
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/rooms/<%= room.id %>" class="btn btn-sm btn-info btn-action">View</a>
+                        <a href="/rooms/<%= room.id %>/edit" class="btn btn-sm btn-warning btn-action">Edit</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>

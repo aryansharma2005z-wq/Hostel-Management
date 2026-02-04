@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mess Accounts</h2>
+    <a href="/mess/new" class="btn btn-primary">Add New Mess Account</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Student Name</th> <!-- Added -->
+                <th>Bill No</th>
+                <th>Bill Amount</th>
+                <th>Fine</th>
+                <th>Due Date</th>
+                <th>Bill Deposit Date</th>
+                <th>Payment Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% 
+            if (messAccounts && messAccounts.length > 0) { 
+                messAccounts.forEach(account => {
+            %>
+                <tr>
+                    <td><%= account.student_name || 'N/A' %></td> <!-- Added -->
+                    <td><%= account.bill_no %></td>
+                    <td>₹<%= (Number(account.bill_amount) || 0).toFixed(2) %></td>
+                    <td>₹<%= (Number(account.fine) || 0).toFixed(2) %></td>
+                    <td><%= new Date(account.due_date).toLocaleDateString() %></td>
+                    <td><%= account.bill_deposit_date ? new Date(account.bill_deposit_date).toLocaleDateString() : 'No payments yet' %></td>
+                    <td>
+                        <span class="badge <%= account.status === 'paid' ? 'bg-success' : account.status === 'overdue' ? 'bg-warning' : 'bg-danger' %>">
+                            <%= account.status.charAt(0).toUpperCase() + account.status.slice(1) %>
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/mess/<%= account.id %>" class="btn btn-sm btn-info btn-action">View</a>
+                        <a href="/mess/<%= account.id %>/edit" class="btn btn-sm btn-warning btn-action">Edit</a>
+                    </td>
+                </tr>
+            <% 
+                });
+            } else {
+            %>
+                <tr>
+                    <td colspan="8" class="text-center">No mess accounts found.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>

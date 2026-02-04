@@ -1,0 +1,39 @@
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Hostel Details</h2>
+            <div>
+                <a href="/hostels/<%= hostel.id %>/edit" class="btn btn-warning">Edit</a>
+                <form action="/hostels/<%= hostel.id %>?_method=DELETE" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-danger delete-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Basic Information</h4>
+                <table class="table">
+                    <tr>
+                        <th>Name:</th>
+                        <td><%= hostel.name %></td>
+                    </tr>
+                    <tr>
+                        <th>Location:</th>
+                        <td><%= hostel.location %></td>
+                    </tr>
+                    <tr>
+                        <th>Capacity:</th>
+                        <td><%= hostel.capacity %></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="/hostels" class="btn btn-secondary">Back to Hostels</a>
+</div>

@@ -1,0 +1,52 @@
+   <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Attendant Details</h2>
+        <div>
+            <a href="/attendants/<%= attendant.id %>/edit" class="btn btn-warning">Edit</a>
+            <a href="/attendants" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Name:</div>
+                <div class="col-md-9"><%= attendant.name %></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Employee ID:</div>
+                <div class="col-md-9"><%= attendant.employee_id %></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Contact Number:</div>
+                <div class="col-md-9"><%= attendant.contact %></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Email:</div>
+                <div class="col-md-9"><%= attendant.email %></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Assigned Hostel:</div>
+                <div class="col-md-9"><%= attendant.hostel_name || 'Not Assigned' %></div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Shift:</div>
+                <div class="col-md-9"><%= attendant.shift %></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <form action="/attendants/<%= attendant.id %>?_method=DELETE" method="POST" class="d-inline">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this attendant?')">
+                Delete Attendant
+            </button>
+        </form>
+    </div>
+</div>
+
+

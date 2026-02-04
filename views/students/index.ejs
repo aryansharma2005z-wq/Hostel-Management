@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Students</h2>
+    <a href="/students/new" class="btn btn-primary">Add New Student</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Room</th>
+                <th>Hostel</th>
+                <th>Fees Paid</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% students.forEach(student => { %>
+                <tr>
+                    <td><%= student.name %></td>
+                    <td><%= student.roll_number %></td>
+                    <td><%= student.contact %></td>
+                    <td><%= student.email %></td>
+                    <td><%= student.room_number || 'Not Assigned' %></td>
+                    <td><%= student.hostel_name || 'Not Assigned' %></td>
+                    <td><%= student.fees_paid ? 'Yes' : 'No' %></td>
+                    <td>
+                        <a href="/students/<%= student.id %>" class="btn btn-sm btn-info btn-action">View</a>
+                        <a href="/students/<%= student.id %>/edit" class="btn btn-sm btn-warning btn-action">Edit</a>
+                        <form action="/students/<%= student.id %>?_method=DELETE" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger btn-action delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>

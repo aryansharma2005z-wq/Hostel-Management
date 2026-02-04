@@ -1,0 +1,86 @@
+<div class="container my-4">
+    <h2 class="mb-4">Add New Mess Account</h2>
+
+    <form action="/mess" method="POST" class="needs-validation" novalidate>
+        <!-- Student Dropdown -->
+        <div class="mb-3">
+            <label for="student_id" class="form-label">Student</label>
+            <select class="form-select" id="student_id" name="student_id" required>
+                <option value="" disabled selected>Choose a student...</option>
+                <% students.forEach(student => { %>
+                    <option value="<%= student.id %>">
+                        <%= student.name %> - <%= student.roll_number %>
+                    </option>
+                <% }); %>
+            </select>
+            <div class="invalid-feedback">Please select a student.</div>
+        </div>
+
+        <!-- Bill Amount -->
+        <div class="mb-3">
+            <label for="bill_amount" class="form-label">Bill Amount</label>
+            <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" id="bill_amount" name="bill_amount" min="0" required>
+            </div>
+            <div class="invalid-feedback">Please enter the bill amount.</div>
+        </div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+            <label for="due_date" class="form-label">Due Date</label>
+            <input type="date" class="form-control" id="due_date" name="due_date" required>
+            <div class="invalid-feedback">Please select a due date.</div>
+        </div>
+
+        <!-- Status Dropdown -->
+        <div class="mb-3">
+            <label for="status" class="form-label">Payment Status</label>
+            <select class="form-select" id="status" name="status" required>
+                <option value="" disabled selected>Choose payment status...</option>
+                <option value="pending">Pending</option>
+                <option value="paid">Paid</option>
+                <option value="overdue">Overdue</option>
+            </select>
+            <div class="invalid-feedback">Please select the payment status.</div>
+        </div>
+
+        <!-- Fine -->
+        <div class="mb-3">
+            <label for="fine" class="form-label">Fine</label>
+            <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" id="fine" name="fine" min="0" step="0.01">
+            </div>
+        </div>
+
+        <!-- Furniture Complete -->
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="furniture_complete" name="furniture_complete">
+            <label class="form-check-label" for="furniture_complete">Furniture Complete</label>
+        </div>
+
+        <!-- Submit & Cancel Buttons -->
+        <div class="d-flex justify-content-between">
+            <a href="/mess" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Mess Account</button>
+        </div>
+    </form>
+</div>
+
+<!-- Bootstrap Form Validation -->
+<script>
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>

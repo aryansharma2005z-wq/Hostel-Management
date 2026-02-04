@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ejs": "^4.0.1",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "layout": "^2.2.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.1.5",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.16.3",
+    "node": "^25.6.0",
+    "nodemon": "^3.1.11",
+    "path": "^0.12.7",
+    "routes": "^2.1.0"
+  }
+}
